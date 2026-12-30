@@ -1,4 +1,4 @@
-/usr/local/openresty/nginx/logs/*.log {
+/var/log/openresty/*.log {
     daily
     maxsize 100M
     rotate 14

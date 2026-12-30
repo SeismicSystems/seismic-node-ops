@@ -184,10 +184,10 @@ errors (fatal database errors, engine client failures — tracing target
 rotated by Summit itself), so an incident record survives journal retention and
 can be collected without `journalctl`. The same events are in the journal and
 increment the `critical_errors_total` metric for alerting. (The managed
-OpenResty keeps its own access and error logs under
-`/usr/local/openresty/nginx/logs/`, rotated by the `logrotate` rule the `tls`
-step installs from `install/templates/openresty/logrotate-openresty`.) The
-checkpointer's Reth subprocess can also write rotating files under
+OpenResty keeps its own access and error logs under `/var/log/openresty/`,
+rotated by the `logrotate` rule the `tls` step installs from
+`install/templates/openresty/logrotate-openresty`.) The checkpointer's Reth
+subprocess can also write rotating files under
 `/var/cache/seismic-checkpointer/reth/`, via its unit's `XDG_CACHE_HOME`.
 
 Summit's volume is set by `SUMMIT_LOG_LEVEL` in `node.env` (`info` in the
@@ -1228,8 +1228,8 @@ and has no separate service or standalone journal.
 Managed OpenResty writes access and error logs to files:
 
 ```bash
-sudo tail -n 100 /usr/local/openresty/nginx/logs/access.log
-sudo tail -n 100 /usr/local/openresty/nginx/logs/error.log
+sudo tail -n 100 /var/log/openresty/access.log
+sudo tail -n 100 /var/log/openresty/error.log
 ```
 
 Inspect a unit's sandboxing separately:

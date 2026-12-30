@@ -480,6 +480,8 @@ deploy_openresty_configuration() {
         setup_openresty_jwt_secret
     fi
 
+    install -d -o root -g root -m 0755 /var/log/openresty
+
     info "Testing the staged OpenResty configuration..."
     if ! openresty -t -p /usr/local/openresty/nginx/ \
         -c "$staging/test.conf" >>"$LOG_FILE" 2>&1; then
